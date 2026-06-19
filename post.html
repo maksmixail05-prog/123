@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись — МыслиВслух</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="header-logo">МыслиВслух</a>
+    <div class="header-search">
+        <input type="text" id="searchInput" placeholder="Поиск обсуждений..." autocomplete="off">
+        <button id="searchBtn">🔍</button>
+    </div>
+    <div class="header-controls">
+        <button class="nickname-btn" id="nicknameBtn">👤 Аноним</button>
+        <button class="theme-btn" id="themeBtn">🌙</button>
+    </div>
+</header>
+
+<div class="post-page">
+    <a href="index.html" class="back-link">← На главную</a>
+    <div class="post-detail" id="postDetail">
+        <div class="post-detail-header">
+            <h1 class="post-detail-title" id="postDetailTitle"></h1>
+            <div class="post-detail-meta" id="postDetailMeta"></div>
+        </div>
+        <div class="post-detail-body" id="postDetailBody"></div>
+        <div class="post-detail-actions" id="postDetailActions"></div>
+    </div>
+    <div class="empty-state" id="postNotFound" style="display:none">
+        <div class="empty-state-icon">🔍</div>
+        <h3>Запись не найдена</h3>
+        <p>Возможно, она была удалена.</p>
+        <a href="index.html" class="create-btn" style="display:inline-flex;margin-top:16px">На главную</a>
+    </div>
+</div>
+
+<div class="modal-overlay" id="nicknameModal">
+    <div class="modal">
+        <h3>✏️ Изменить никнейм</h3>
+        <input type="text" id="nicknameInput" placeholder="Введите новый никнейм..." maxlength="30">
+        <div class="modal-actions">
+            <button class="modal-btn modal-btn-cancel" id="modalCancel">Отмена</button>
+            <button class="modal-btn modal-btn-primary" id="modalSave">Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

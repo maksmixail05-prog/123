@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МыслиВслух — блог для твоих мыслей</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="header-logo">МыслиВслух</a>
+    <div class="header-search">
+        <input type="text" id="searchInput" placeholder="Поиск обсуждений..." autocomplete="off">
+        <button id="searchBtn">🔍</button>
+    </div>
+    <div class="header-controls">
+        <button class="nickname-btn" id="nicknameBtn">👤 Аноним</button>
+        <button class="theme-btn" id="themeBtn">🌙</button>
+    </div>
+</header>
+
+<div class="layout">
+    <aside class="sidebar" id="leftSidebar">
+        <div class="sidebar-title">📰 Новости Википедии</div>
+        <div id="leftWikiCards"></div>
+    </aside>
+
+    <main class="main-content">
+        <div class="feed-header">
+            <h1 id="feedTitle">📝 Последние обсуждения</h1>
+            <a href="create.html" class="create-btn">➕ Новая запись</a>
+        </div>
+        <div id="searchInfo" class="search-results-info" style="display:none"></div>
+        <div id="postsContainer"></div>
+    </main>
+
+    <aside class="sidebar" id="rightSidebar">
+        <div class="sidebar-title">📚 Ещё из Википедии</div>
+        <div id="rightWikiCards"></div>
+    </aside>
+</div>
+
+<div class="modal-overlay" id="nicknameModal">
+    <div class="modal">
+        <h3>✏️ Изменить никнейм</h3>
+        <input type="text" id="nicknameInput" placeholder="Введите новый никнейм..." maxlength="30">
+        <div class="modal-actions">
+            <button class="modal-btn modal-btn-cancel" id="modalCancel">Отмена</button>
+            <button class="modal-btn modal-btn-primary" id="modalSave">Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

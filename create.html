@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новая запись — МыслиВслух</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="header-logo">МыслиВслух</a>
+    <div class="header-search">
+        <input type="text" id="searchInput" placeholder="Поиск обсуждений..." autocomplete="off">
+        <button id="searchBtn">🔍</button>
+    </div>
+    <div class="header-controls">
+        <button class="nickname-btn" id="nicknameBtn">👤 Аноним</button>
+        <button class="theme-btn" id="themeBtn">🌙</button>
+    </div>
+</header>
+
+<div class="create-page">
+    <a href="index.html" class="back-link">← На главную</a>
+    <div class="create-container">
+        <h1>✏️ Новая запись</h1>
+
+        <input type="text" class="create-title-input" id="postTitle" placeholder="Заголовок..." maxlength="100">
+
+        <div class="editor-toolbar" id="editorToolbar">
+            <button onclick="formatText('bold')" title="Жирный"><b>B</b></button>
+            <button onclick="formatText('italic')" title="Курсив"><i>I</i></button>
+            <button onclick="formatText('underline')" title="Подчёркнутый"><u>U</u></button>
+            <button onclick="formatText('strikeThrough')" title="Зачёркнутый"><s>S</s></button>
+            <div class="separator"></div>
+            <button onclick="formatText('insertUnorderedList')" title="Список">•☰</button>
+            <button onclick="formatText('insertOrderedList')" title="Нумерованный список">1☰</button>
+            <div class="separator"></div>
+            <select onchange="formatText('formatBlock', this.value); this.selectedIndex=0;" title="Стиль текста">
+                <option value="">Стиль</option>
+                <option value="h1">Заголовок 1</option>
+                <option value="h2">Заголовок 2</option>
+                <option value="h3">Заголовок 3</option>
+                <option value="p">Обычный текст</option>
+                <option value="blockquote">Цитата</option>
+            </select>
+            <select onchange="formatText('fontSize', this.value); this.selectedIndex=0;" title="Размер шрифта">
+                <option value="">Размер</option>
+                <option value="1">Маленький</option>
+                <option value="3">Средний</option>
+                <option value="5">Большой</option>
+                <option value="7">Огромный</option>
+            </select>
+            <input type="color" onchange="formatText('foreColor', this.value)" title="Цвет текста" value="#000000">
+            <button onclick="formatText('removeFormat')" title="Очистить формат">↺</button>
+        </div>
+
+        <div class="editor-content" id="editorContent" contenteditable="true"></div>
+
+        <div class="image-upload-area">
+            <label class="image-upload-btn">
+                🖼️ Добавить изображение
+                <input type="file" id="imageInput" accept="image/*" multiple style="display:none">
+            </label>
+            <div class="image-preview-container" id="imagePreviewContainer"></div>
+        </div>
+
+        <button class="publish-btn" id="publishBtn">📤 Опубликовать</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="nicknameModal">
+    <div class="modal">
+        <h3>✏️ Изменить никнейм</h3>
+        <input type="text" id="nicknameInput" placeholder="Введите новый никнейм..." maxlength="30">
+        <div class="modal-actions">
+            <button class="modal-btn modal-btn-cancel" id="modalCancel">Отмена</button>
+            <button class="modal-btn modal-btn-primary" id="modalSave">Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
